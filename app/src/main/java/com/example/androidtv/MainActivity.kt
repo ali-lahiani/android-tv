@@ -19,35 +19,17 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupFeaturedVideo() {
-        val featuredThumb: ImageView = findViewById(R.id.featured_video_thumb)
-        val featuredTitle: TextView = findViewById(R.id.featured_title)
-        val featuredDesc: TextView = findViewById(R.id.featured_description)
-        val playBtn: Button = findViewById(R.id.btn_play_featured)
-        val infoBtn: Button = findViewById(R.id.btn_info)
+
 
         val featuredVideo = Video(
             id = 1,
             title = "Amazing Video Title",
             description = "This is an amazing video description with more details...",
-            thumbnailUrl = "https://via.placeholder.com/600x400",
-            videoUrl = "https://example.com/video.mp4"
+            thumbnailUrl = "android.resource://com.example.androidtv/drawable/img",
+            videoUrl = "android.resource://com.example.androidtv/raw/sample_video",
         )
 
-        Glide.with(this)
-            .load(featuredVideo.thumbnailUrl)
-            .centerCrop()
-            .into(featuredThumb)
 
-        featuredTitle.text = featuredVideo.title
-        featuredDesc.text = featuredVideo.description
-
-        playBtn.setOnClickListener {
-            playVideo(featuredVideo)
-        }
-
-        infoBtn.setOnClickListener {
-            showVideoInfo(featuredVideo)
-        }
     }
 
     private fun setupVideoRows() {
@@ -111,9 +93,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun getContinueWatchingVideos(): List<Video> {
         return listOf(
-            Video(6, "Resume 1", "Description", "https://via.placeholder.com/300x200", "url5"),
-            Video(7, "Resume 2", "Description", "https://via.placeholder.com/300x200", "url6"),
-            Video(8, "Resume 3", "Description", "https://via.placeholder.com/300x200", "url7")
+            Video(6, "Resume 1", "Description", "android.resource://com.example.androidtv/drawable/img_1", "url5"),
+            Video(7, "Resume 2", "Description", "android.resource://com.example.androidtv/drawable/image2", "url6"),
+            Video(8, "Resume 3", "Description", "android.resource://com.example.androidtv/drawable/image3", "url7")
         )
     }
 
